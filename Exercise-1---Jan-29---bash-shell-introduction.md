@@ -1,12 +1,11 @@
 The goal of this exercise is to use some common commands to manipulate text files. To complete the exercise you will provide a script (a sequence of commands in a text file) that could be executed to do the following tasks. The script should be commented (with a # at the beginning of each comment line) to tell the reader what is happening. The exercise is open note/manpage/internet/friend (as long as you're not disturbing others).
 
 *Your script should do the following:*  
-1\. Go to your home directory.  
+1\. Go to your home directory in BioLinux  
 2\. Make a new directory called `exercise1`.  
 3\. Go to the new directory.  
 4\. Download the file `ex1.txt` from Github using the following command:  
          on linux: `wget https://raw.githubusercontent.com/rec3141/eeg2016/master/exercise1/ex1.txt`  
-         on mac: `curl -o ex1.txt https://raw.githubusercontent.com/rec3141/eeg2016/master/exercise1/ex1.txt`  
 5\. Preview the file `ex1.txt`.
 
 When you preview it, you see that it is a FASTA-like file where each line has an identifier and a DNA sequence separated by a tab character:
