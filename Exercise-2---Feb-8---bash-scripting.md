@@ -17,7 +17,18 @@ The goal of this exercise is to practice downloading data and converting to from
 
 Then use the search box to find a dataset of interest. I selected "Design Description" and typed "sea ice" in the search box. I clicked the first one there and inspected it. Now I want to download the reads. The sratoolkit uses the 'Run Accession' for download, so find that, it should look like this: SRRxxxxxx. I chose SRR6004925.
 
-    ~/sratoolkit.2.8.2-1-ubuntu64/bin/fastq-dump --outdir fastq --gzip --skip-technical --readids --dumpbase --split-files --clip SRRxxxxxx
+This program is very poorly document, but here are what the options mean:
+
+  * --outdir=where to put output file
+  * --skip-technical=skip non-biological sequences
+  * --readids=include original read ids
+  * --dumpbase=output DNA bases
+  * --split-files=split paired end reads into different file
+  * --clip=remove sequencing adapters.
+
+Here's the line to run the command, make sure to replace SRRxxxxxx with your chosen run accession. 
+
+    ~/sratoolkit.2.8.2-1-ubuntu64/bin/fastq-dump --outdir fastq --skip-technical --readids --dumpbase --split-files --clip SRRxxxxxx
 
 Your files should then be in the folder ~/fastq. If it was a paired-end sequencing run, you should have two files, otherwise one. To check, do this:
 
