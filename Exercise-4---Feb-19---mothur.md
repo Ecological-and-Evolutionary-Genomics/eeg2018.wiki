@@ -151,7 +151,8 @@ BUG ALERT
 
         classify.seqs(fasta=stability.trim.contigs.good.unique.good.filter.unique.precluster.pick.fasta, count=stability.trim.contigs.good.unique.good.filter.unique.precluster.uchime.pick.count_table, reference=trainset9_032012.pds.fasta, taxonomy=trainset9_032012.pds.tax, cutoff=80)
 
-- commit the summary file (stability.trim.contigs.good.unique.good.filter.unique.precluster.pick.pds.wang.tax.summary) to github under `exercise3` as `NAME.tax.summary`
+- commit the summary file (stability.trim.contigs.good.unique.good.filter.unique.precluster.pick.pds.wang.tax.summary) to github under `exercise4` as `NAME.tax.summary`
 
+- Visualize your results at my website! Go to http://cryomics.org/sedna and drag-and-drop your .tax.summary file onto the globe. Browse the globe and identify some of the taxa you found. Each dot represents a taxonomic group -- the size of the dots represents the relative abundance of that group.
 
 
