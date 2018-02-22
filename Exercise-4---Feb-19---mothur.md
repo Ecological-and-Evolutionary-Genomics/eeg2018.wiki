@@ -38,7 +38,7 @@ This tutorial assumes you are using BioLinux8.
 ## Phylotyping
 **Identifying reads by comparing them to a database of known sequences**
 
-- make a new file called `stability.files` to hold the names of our fastq files.  
+- make a new text file called `stability.files` to hold the names of our fastq files (you can use `pico`)
 
          F3D0	F3D0_S188_L001_R1_001.fastq	F3D0_S188_L001_R2_001.fastq
 
