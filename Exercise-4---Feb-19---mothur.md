@@ -16,7 +16,7 @@ This tutorial assumes you are using BioLinux8.
         cd ~/exercise4
         mv mothur mothur-source
         mv mothur-source/mothur ./mothur
-        cp mothur ~/exercise34/
+        cp mothur ~/exercise4/
 
 * Download Schloss Lab data  
 
