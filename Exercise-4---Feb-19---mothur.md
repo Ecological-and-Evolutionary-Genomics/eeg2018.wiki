@@ -6,17 +6,17 @@ This tutorial assumes you are using BioLinux8.
 
 * Update mothur (default sudo password is 'manager')
 
-        mkdir ~/exercise3
-        cd ~/exercise3
+        mkdir ~/exercise4
+        cd ~/exercise4
         wget https://github.com/mothur/mothur/releases/download/v1.36.1/Mothur.linux_64.zip
         unzip Mothur.linux_64.zip
         cd mothur
         #sudo cp mothur /usr/bin/mothur #this overwrites the built-in mothur in BioLinux
         #sudo cp uchime /usr/bin/uchime #this overwrites the built-in uchime in BioLinux
-        cd ~/exercise3
+        cd ~/exercise4
         mv mothur mothur-source
         mv mothur-source/mothur ./mothur
-        cp mothur ~/exercise3/
+        cp mothur ~/exercise34/
 
 * Download Schloss Lab data  
 
