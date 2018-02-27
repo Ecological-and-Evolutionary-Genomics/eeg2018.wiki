@@ -1,22 +1,38 @@
 # Sequence Alignment
 
-<img src="https://upload.wikimedia.org/wikipedia/commons/d/df/Clustalw_seaview.png" width="400">
+### Information content of protein versus amino acid sequences
+* Which is larger, 20^x or 4^(3x) ?
+* Why would we use one versus the other?
+
+
+***
+
+<img src="https://upload.wikimedia.org/wikipedia/commons/d/df/Clustalw_seaview.png" width="800">
+
+***
+### Global vs Local alignment
+* Why would we use one versus the other?
 
 ![](https://upload.wikimedia.org/wikipedia/commons/4/4b/Global-local-alignment.png)
 
-Information content of protein versus amino acid sequences: which is larger, 20^x or 4^3x ?
+![](https://upload.wikimedia.org/wikipedia/commons/thumb/0/03/Alignment-Comparison-En.png/300px-Alignment-Comparison-En.png)
 
+***
+### The ecosystem of aligners
 ![](http://www.homolog.us/Tutorials/Tut-Img/Set6/1471-2105-13-238-1.jpg)
+
+***
 
 ## Smith-Waterman
 "The Smith-Waterman algorithm is guaranteed to find the best local alignment with respect to the given scoring for matches, mismatches, and spaces."
+
+Worked example: http://vlab.amrita.edu/?sub=3&brch=274&sim=1433&cnt=1
 
 Example scoring:
 * match = +5  
 * mismatch = -3  
 * gap = -4  
 
-Worked example: http://vlab.amrita.edu/?sub=3&brch=274&sim=1433&cnt=1
 
 ![](http://www.hindawi.com/journals/ijrc/2012/752910.fig.003.jpg)
 
@@ -52,10 +68,12 @@ PAM Matrices: PAM matrices are calculated by observing the differences in closel
 
 ![](http://petang.cgu.edu.tw/Bioinfomatics/MANUALS/NCBIblast/BLAST_algorithm.gif)
 
+From the BLAST FAQ:
+
 Q: What is the Expect (E) value?
 The Expect value (E) is a parameter that describes the number of hits one can "expect" to see by chance when searching a database of a particular size. It decreases exponentially as the Score (S) of the match increases. Essentially, the E value describes the random background noise. For example, an E value of 1 assigned to a hit can be interpreted as meaning that in a database of the current size one might expect to see 1 match with a similar score simply by chance.
 
-The lower the E-value, or the closer it is to zero, the more "significant" the match is. However, keep in mind that virtually identical short alignments have relatively high E values. This is because the calculation of the E value takes into account the length of the query sequence. These high E values make sense because shorter sequences have a higher probability of occurring in the database purely by chance. For more details please see the calculations in the BLAST Course.
+The lower the E-value, or the closer it is to zero, the more "significant" the match is. However, keep in mind that virtually identical short alignments have relatively high E values. This is because the calculation of the E value takes into account the length of the query sequence. These high E values make sense because shorter sequences have a higher probability of occurring in the database purely by chance.
 
 The Expect value can also be used as a convenient way to create a significance threshold for reporting results. You can change the Expect value threshold on most BLAST search pages. When the Expect value is increased from the default value of 10, a larger list with more low-scoring hits can be reported.
 
