@@ -19,9 +19,13 @@ The goal of this exercise is to use the command-line BLAST and DIAMOND programs 
         mkdir ~/exercise5
         cd ~/exercise5
 
-        # make a soft link to the metagenomic data from Exercise 2
+        # make a soft link to the metagenomic data you downloaded in Exercise 2
 
-        ln -s ~/exercise2/SRR1145846_S1_L001_R1_001.fastq ./
+        ln -s ~/exercise2/*.fastq ./
+
+        # make sure your sequences are here
+
+        ls -l
 
         # download the Swiss-Prot database by ftp, about 70Mb  
 
@@ -39,7 +43,11 @@ There are several different varieties of BLAST for different types of searches:
 1. BLASTN: searches a nucleotide sequence against a nucleotide database  
 2. BLASTP: searches a protein sequence against a protein database  
 3. BLASTX: translates a nucleotide sequence into all 6 frames of reference and searches against a protein database  
-4. TBLASTX: translates a nucleotide sequence into all 6 frames of reference and searches against a nucleotide database that has been translated in all 6 frames of reference  
+4. TBLASTN: searches a protein sequence against against a nucleotide database that has been translated in all 6 frames of reference
+5. TBLASTX: translates a nucleotide sequence into all 6 frames of reference and searches against a nucleotide database that has been translated in all 6 frames of reference  
+
+<img src="http://www.davidmoore.org.uk/21st_Century_Guidebook_to_Fungi_PLATINUM/Guidebook_images/Ch18_Fig17_searching_for_ORFs.jpg" width=300>
+
 
         # make a BLAST-formatted version of the Swiss-Prot database, should take less than a minute
         # the -parse_seqids flag is necessary if you later want to search the database by sequence identifier (you do)
@@ -48,15 +56,17 @@ There are several different varieties of BLAST for different types of searches:
 
         # BLAST only takes FASTA input so use your FASTQ to FASTA converter from exercise2
         # or here is an awk 1-liner:
-        # awk 'BEGIN{P=1}{if(P==1||P==2){gsub(/^[@]/,">");print}; if(P==4)P=0; P++}' input.fastq > output.fasta
+        # awk 'BEGIN{P=1}{if(P==1||P==2){gsub(/^[@]/,">");print}; if(P==4)P=0; P++}' input.fastq > mysequences.fasta
 
-        # This command runs blastX
+        # This command runs blastX, because we have nucleotide sequences we want to search in protein space (swissprot)
         # in BLAST parlance, the 'query' is the sequence you want to identify
         # while 'subject' is a sequence in the reference database
         # the ampersand (&) at the end of the line tells bash to put the command into the background, 
         # the same as doing Ctrl-Z and typing 'bg'. To bring it back into the foreground type 'fg'
 
-        blastx -query SRR1145846_S1_L001_R1_001.fasta -db uniprot_sprot -out blastx_output.csv -outfmt 6 &    
+        # you'll have to change this command to use your own fasta file
+
+        blastx -query mysequences.fasta -db uniprot_sprot -out blastx_output.csv -outfmt 6 &    
 
         # BLAST can output its results in many different formats, do 'blastx -help' for more options
         # output format #6 is a tab-separated table with the following selections by default:
@@ -85,7 +95,7 @@ There are several different varieties of BLAST for different types of searches:
 
     # download DIAMOND from github  
 
-    wget http://github.com/bbuchfink/diamond/releases/download/v0.7.11/diamond-linux64.tar.gz
+    wget https://github.com/bbuchfink/diamond/releases/download/v0.9.18/diamond-linux64.tar.gz
     tar xzf diamond-linux64.tar.gz
 
     # you can install diamond to a directory in your path, e.g.
