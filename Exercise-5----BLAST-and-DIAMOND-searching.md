@@ -16,8 +16,8 @@ The goal of this exercise is to use the command-line BLAST and DIAMOND programs 
 
         # make a new directory for Exercise 4 and go there
 
-        mkdir ~/exercise4
-        cd ~/exercise4
+        mkdir ~/exercise5
+        cd ~/exercise5
 
         # make a soft link to the metagenomic data from Exercise 2
 
@@ -99,7 +99,7 @@ There are several different varieties of BLAST for different types of searches:
     # or
     # ~/exercise/diamond
     # or
-    # /home/manager/exercise4/diamond
+    # /home/manager/exercise5/diamond
 
     # make a DIAMOND-formatted version of the Swiss-Prot database, should take a minute or two  
 
@@ -131,4 +131,4 @@ Now that you have the best matches to each query sequence in the Swiss-Prot data
 
 ## Homework
 
-To complete Exercise 4, provide a script that produces a list of all of the proteins in the Swiss-Prot database that have matches in the metagenomic dataset with an e-value of less than 1e-10 (there are no hits at 1e-30... oops), along with their annotations. Deposit the script to the github repository with your name under `exercise4`. I strongly recommend reading the <a href="https://github.com/bbuchfink/diamond">DIAMOND user manual</a> to learn about more the options that are available. 
+To complete Exercise 4, provide a script that produces a list of all of the proteins in the Swiss-Prot database that have matches in the metagenomic dataset with an e-value of less than 1e-10 (there are no hits at 1e-30... oops), along with their annotations. Deposit the script to the github repository with your name under `exercise5`. I strongly recommend reading the <a href="https://github.com/bbuchfink/diamond">DIAMOND user manual</a> to learn about more the options that are available. 
