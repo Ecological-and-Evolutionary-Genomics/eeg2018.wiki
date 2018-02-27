@@ -56,7 +56,7 @@ There are several different varieties of BLAST for different types of searches:
 
         # BLAST only takes FASTA input so use your FASTQ to FASTA converter from exercise2
         # or here is an awk 1-liner:
-        # awk 'BEGIN{P=1}{if(P==1||P==2){gsub(/^[@]/,">");print}; if(P==4)P=0; P++}' input.fastq > mysequences.fasta
+        # awk 'BEGIN{P=1}{if(P==1||P==2){gsub(/^[@]/,">");print}; if(P==4)P=0; P++}' mysequences.fastq > mysequences.fasta
 
         # This command runs blastX, because we have nucleotide sequences we want to search in protein space (swissprot)
         # in BLAST parlance, the 'query' is the sequence you want to identify
@@ -115,9 +115,9 @@ There are several different varieties of BLAST for different types of searches:
 
     ./diamond makedb --in uniprot_sprot.fasta -d uniprot_sprot
 
-    # this is the DIAMOND-equivalent of running BLASTX  
+    # this is the DIAMOND-equivalent of running BLASTX -- except DIAMOND will take FASTQ files
 
-    ./diamond blastx -d uniprot_sprot -q SRR1145846_S1_L001_R1_001.fastq -a diamond_output
+    ./diamond blastx -d uniprot_sprot -q mysequences.fastq -a diamond_output
 
     # DIAMOND outputs its results to its own compressed format
     # to get results in a BLAST-equivalent format use the `view` command
@@ -141,4 +141,4 @@ Now that you have the best matches to each query sequence in the Swiss-Prot data
 
 ## Homework
 
-To complete Exercise 4, provide a script that produces a list of all of the proteins in the Swiss-Prot database that have matches in the metagenomic dataset with an e-value of less than 1e-10 (there are no hits at 1e-30... oops), along with their annotations. Deposit the script to the github repository with your name under `exercise5`. I strongly recommend reading the <a href="https://github.com/bbuchfink/diamond">DIAMOND user manual</a> to learn about more the options that are available. 
+To complete Exercise 4, provide a script that produces a list of all of the proteins in the Swiss-Prot database that have matches in the metagenomic dataset with an e-value of less than 1e-10, along with their annotations. Deposit the script to the github repository with your name under `exercise5`. I strongly recommend reading the <a href="https://github.com/bbuchfink/diamond">DIAMOND user manual</a> to learn about more the options that are available. 
