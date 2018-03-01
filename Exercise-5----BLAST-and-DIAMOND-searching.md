@@ -64,12 +64,6 @@ There are several different varieties of BLAST for different types of searches:
         # the ampersand (&) at the end of the line tells bash to put the command into the background, 
         # the same as doing Ctrl-Z and typing 'bg'. To bring it back into the foreground type 'fg'
 
-        # another way to run multiple programs at once is to use 'screen'. The screen command opens a virtual terminal inside your terminal, explained in the following diagram:
-
-![](https://memegenerator.net/img/instances/500x/78077742/yo-dawg-i-heard-you-like-screens-so-i-put-a-screen-under-your-screen-so-you-can-use-your-screen-whil.jpg)
-
-        # to open a new screen, type 'screen'. To escape from the screen and go back to your normal window, type 'control-a d'. to get back into your screen, type 'screen -r'. This is very handy when you might need to close the terminal window you're working in, for example if you're running commands that take a long time on the supercomputer.
-
         # you'll have to change this command to use your own fasta file
 
         blastx -query mysequences.fasta -db uniprot_sprot -out blastx_output.csv -outfmt 6 2>&1    
@@ -94,6 +88,14 @@ There are several different varieties of BLAST for different types of searches:
         # SN100_1_B02LVACXX_1_1101_5714_4288_1_N_0_1	sp|P79141|PRIO_CAMDR	34.29	35	21	1	116	18	138	172	7.1	27.3
         # SN100_1_B02LVACXX_1_1101_5714_4288_1_N_0_1	sp|P23907|PRIO_SHEEP	34.29	35	21	1	116	18	138	172	7.8	27.3
         # SN100_1_B02LVACXX_1_1101_5714_4288_1_N_0_1	sp|P49927|PRIO_PIG	34.29	35	21	1	116	18	139	173	7.9	27.3
+
+## Side note
+
+Another way to run multiple programs at once is to use 'screen'. The screen command opens a virtual terminal inside your terminal, explained in the following diagram:
+
+![](https://memegenerator.net/img/instances/500x/78077742/yo-dawg-i-heard-you-like-screens-so-i-put-a-screen-under-your-screen-so-you-can-use-your-screen-whil.jpg)
+
+To open a new screen, type 'screen'. To escape from the screen and go back to your normal window, type 'control-a d'. to get back into your screen, type 'screen -r'. This is very handy when you might need to close the terminal window you're working in, for example if you're running commands that take a long time on the supercomputer.
 
 ## DIAMOND
 
