@@ -92,6 +92,8 @@ In this exercise you will use `centrifuge` to taxonomically identify metagenomic
 
 6. Analyse the results in Pavian... how many classified versus unclassified? How does the phylogenetic distribution look?
 
+7. For homework, analyse the same sequences using the Kaiju webserver. How do the two methods compare in their assignments?
+
 7. Once you're sure it worked, you can delete the files associated with the database if you won't be needing them again
 
         rm p_compressed*
