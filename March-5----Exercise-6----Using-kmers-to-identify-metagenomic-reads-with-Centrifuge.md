@@ -57,7 +57,15 @@ In this exercise you will use `centrifuge` to taxonomically identify metagenomic
 
         #compile centrifuge from source
         cd centrifuge-1.0.3
-        make #takes a few minutes
+
+        #install prereqs
+        wget http://ftp-trace.ncbi.nlm.nih.gov/sra/ngs/2.9.0/ngs-sdk.2.9.0-linux.tar.gz
+        wget http://ftp-trace.ncbi.nlm.nih.gov/sra/sdk/2.9.0/sratoolkit.2.9.0-ubuntu64.tar.gz
+        tar xvzf ngs-sdk.2.9.0-linux.tar.gz
+        tar xvzf sratoolkit.2.9.0-ubuntu64.tar.gz
+
+        make USE_SRA=1 NCBI_NGS_DIR=./ngs-sdk.2.9.0-linux NCBI_VDB_DIR=./sratoolkit.2.9.0-ubuntu64
+        #takes a few minutes
         cd ..
 
         #test
@@ -70,9 +78,9 @@ In this exercise you will use `centrifuge` to taxonomically identify metagenomic
 
 4. Run centrifuge on a sample from the SRA. You can use the same SRR# as in Exercise 2 if it is a shotgun metagenomics ("whole genome sequencing") library and not an amplicon sequencing library.
 
-        ./centrifuge-1.0.3/centrifuge -x ./p_compressed --sra-acc SRRXXXXXXX
+        ./centrifuge-1.0.3/centrifuge -x p_compressed --sra-acc SRRXXXXXXX -S output_classification.tsv
 
-        # this will output a file of classified reads called `centrifuge_report.csv`
+        # this will also output a summary file of classified reads called `centrifuge_report.tsv`
 
 5. Visualize the results in `pavian` using R. If you're in headless mode, open up the BioLinux GUI now.
 
