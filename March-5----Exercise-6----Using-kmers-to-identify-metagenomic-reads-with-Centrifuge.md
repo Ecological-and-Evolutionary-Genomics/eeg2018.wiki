@@ -89,7 +89,7 @@ In this exercise you will use `centrifuge` to taxonomically identify metagenomic
 
         # install pavian
         options(repos = c(CRAN = "http://cran.rstudio.com"))
-        install.packages("remotes")
+        install.packages(c("remotes","devtools"))
         remotes::install_github("fbreitwieser/pavian")
 
         #To run Pavian from R, type
