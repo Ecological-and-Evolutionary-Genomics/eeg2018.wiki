@@ -76,13 +76,13 @@ In this exercise you will use `centrifuge` to taxonomically identify metagenomic
         tar -xvzf p_compressed.tar.gz
 
 
-4. Run centrifuge on a sample from the SRA. You can use the same SRR# as in Exercise 2 if it is a shotgun metagenomics ("whole genome sequencing") library and not an amplicon sequencing library.
+2. Run centrifuge on a sample from the SRA. You can use the same SRR# as in Exercise 2 if it is a shotgun metagenomics ("whole genome sequencing") library and not an amplicon sequencing library.
 
         ./centrifuge-1.0.3/centrifuge -x p_compressed --sra-acc SRRXXXXXXX -S output_classification.tsv
 
         # this will also output a summary file of classified reads called `centrifuge_report.tsv`
 
-5. Visualize the results in `pavian` using R. If you're in headless mode, open up the BioLinux GUI now.
+3. Visualize the results in `pavian` using R. If you're in headless mode, open up the BioLinux GUI now.
 
         # open R
         R
@@ -98,10 +98,13 @@ In this exercise you will use `centrifuge` to taxonomically identify metagenomic
 
         # Pavian will then be available at http://127.0.0.1:5000 in the web browser of you choice.
 
-6. Analyse the results in Pavian... how many classified versus unclassified? How does the phylogenetic distribution look?
+4. Analyse the results in Pavian... how many classified versus unclassified? How does the phylogenetic distribution look?
 
-7. For homework, analyse the same sequences using the Kaiju webserver. How do the two methods compare in their assignments?
+>     Supported formats
+>     pavian natively supports the Kraken and MetaPhlAn-style report formats. In extension, you can use Centrifuge results by running centrifuge-kreport on Centrifuge output files, and Kaiju results by running kraken-report on Kaiju output files(see issue #11).
 
-7. Once you're sure it worked, you can delete the files associated with the database if you won't be needing them again
+5. For homework, analyse the same sequences using the Kaiju webserver. How do the two methods compare in their assignments?
+
+6. Once you're sure it worked, you can delete the files associated with the database if you won't be needing them again
 
         rm p_compressed*
