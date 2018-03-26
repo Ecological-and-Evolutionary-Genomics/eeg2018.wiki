@@ -13,11 +13,11 @@
 
 - RCS uses a queueing system called 'slurm' to organize jobs and run them in order based on priority
 
-- make a job in text editor: it has to have a specific format and  
+- make a job in text editor:  
 
         nano srun-example.sh
 
-- enter the following text. NODE tells it which partition to run it on, THREADS tells it how many threads/CPUs it will need.
+- it has to have a specific format. enter the following text. 'partition' tells it which partition to run it on, 'ntasks' and 'tasks-per-node' tells it how many threads/CPUs it will need per node.
 
 ```
 #!/bin/bash
