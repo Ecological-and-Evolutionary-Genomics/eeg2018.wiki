@@ -63,7 +63,7 @@ sleep 300
 ```
 #!/bin/sh
 
-./bbmap/bbduk.sh in1=<R1.fastq> in2=<R2.fastq> out1=<R1.trimmed.fastq> out2=<R2.trimmed.fastq> ref=adapters.fa ktrim=r k=23 mink=11 hdist=1 tpe tbo qtrim=r trimq=10 ftm=5 maq=10 ref=phix.fa k=31 hdist=1 stats=stats.txt" threads=3  -Xmx24g
+./bbmap/bbduk.sh in1=<R1.fastq> in2=<R2.fastq> out1=<R1.trimmed.fastq> out2=<R2.trimmed.fastq> ref=adapters.fa ktrim=r k=23 mink=11 hdist=1 tpe tbo qtrim=r trimq=10 ftm=5 maq=10 ref=phix.fa k=31 hdist=1 stats=stats.txt threads=3  -Xmx24g
 
 #bbduk.sh in=reads.fq out=clean.fq
  # adapter trimming
