@@ -92,6 +92,9 @@ Overbeek R, Olson R, Pusch GD, et al. The SEED and the Rapid Annotation of micro
         #then we can install the dependencies
         sudo apt-get install blast2 libwxgtk2.8-0 libxml2 libdb4.8 libdb4.8-dev libdb4.8++-dev
 
+        # you might have to do
+        sudo apt-get -f install
+
         #download the MyRast packages
         wget http://blog.theseed.org/downloads/myrast-runtime_1.0-1ubuntu1_amd64.deb
         wget http://blog.theseed.org/downloads/myrast_33-1ubuntu2_amd64.deb
@@ -99,6 +102,8 @@ Overbeek R, Olson R, Pusch GD, et al. The SEED and the Rapid Annotation of micro
         #install them using dpkg
         sudo dpkg -i myrast-runtime_1.0-1ubuntu1_amd64.deb
         sudo dpkg -i myrast_33-1ubuntu2_amd64.deb
+
+- if you're on a Mac and ssh'ing into the BioLinux VM, you can exit and re-login with `ssh -Y -p2222 manager@localhost` and it will use the XWindows system to show you the GUI. Otherwise you need to be within the BioLinux GUI.
 
 - run MyRast as `myrast`
 
