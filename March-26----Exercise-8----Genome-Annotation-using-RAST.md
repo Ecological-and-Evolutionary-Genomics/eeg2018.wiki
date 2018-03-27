@@ -90,7 +90,7 @@ Overbeek R, Olson R, Pusch GD, et al. The SEED and the Rapid Annotation of micro
         sudo apt-get update
 
         #then we can install the dependencies
-        sudo apt-get install blast2 libwxgtk2.8-0 libxml2 libdb4.8-dev libdb4.8++-dev
+        sudo apt-get install blast2 libwxgtk2.8-0 libxml2 libdb4.8 libdb4.8-dev libdb4.8++-dev
 
         #download the MyRast packages
         wget http://blog.theseed.org/downloads/myrast-runtime_1.0-1ubuntu1_amd64.deb
