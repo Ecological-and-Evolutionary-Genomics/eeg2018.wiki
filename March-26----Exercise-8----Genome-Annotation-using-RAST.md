@@ -84,11 +84,13 @@ Overbeek R, Olson R, Pusch GD, et al. The SEED and the Rapid Annotation of micro
         #it requires an old package, so we need to add it to our packages list in BioLinux
         (echo deb http://de.archive.ubuntu.com/ubuntu/ lucid main restricted universe multiverse; echo deb http://de.archive.ubuntu.com/ubuntu/ lucid-updates main restricted universe multiverse; echo deb http://security.ubuntu.com/ubuntu lucid-security main restricted universe multiverse) | sudo sh -c 'cat >>/etc/apt/sources.list'
 
+        sudo add-apt-repository ppa:bitcoin/bitcoin
+
         #then update the sources list
         sudo apt-get update
 
         #then we can install the dependencies
-        sudo apt-get install blast2 libwxgtk2.8-0 libdb4.8 libxml2
+        sudo apt-get install blast2 libwxgtk2.8-0 libxml2 libdb4.8-dev libdb4.8++-dev
 
         #download the MyRast packages
         wget http://blog.theseed.org/downloads/myrast-runtime_1.0-1ubuntu1_amd64.deb
