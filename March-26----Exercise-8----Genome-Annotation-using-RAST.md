@@ -109,7 +109,8 @@ Overbeek R, Olson R, Pusch GD, et al. The SEED and the Rapid Annotation of micro
 
 - Analyse a genome
   - Click `Process new genome`
-  - Find the FASTA output file from your SPAdes assembly: e.g. `~/exercise7/spades-run1/scaffolds.fasta`
+  - Find the FASTA output file from your SPAdes assembly: e.g. `~/exercise8/spades-run1/scaffolds.fasta`
   - Click `Start Processing`
   - Click `View Processed Genome` when it is available after 5-10 minutes
+  - Upload a screenshot from your processed genome when it is ready to the Exercise8 folder on github
 
