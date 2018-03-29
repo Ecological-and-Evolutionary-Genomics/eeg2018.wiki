@@ -122,12 +122,14 @@ sbatch --partition=$NODE --ntasks=$THREADS --tasks-per-node=$THREADS ./run-bbmap
 
 - Then run another bbmap program on the output assembly: bbmap maps the reads to the assembly. This will output an indexed, sorted, bam file
 
+        module load bio/SAMtools/1.5-pic-intel-2016b
         ./bbmap/bbmap.sh ref=contigs.fasta in=R1.trimmed.fastq out=aligned.sam nodisk bamscript=bs.sh; sh bs.sh
 
 - Back in BioLinux, install a viewer for the bam file and open it:
 
         sudo apt-get install igv
         igv
+
 
 - Copy your files from chinook to BioLinux
         mkdir exercise8; cd exercise8
