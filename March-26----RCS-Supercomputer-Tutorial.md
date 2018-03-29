@@ -136,6 +136,10 @@ sbatch --partition=$NODE --ntasks=$THREADS --tasks-per-node=$THREADS ./run-bbmap
         mkdir exercise8; cd exercise8
         scp "<userid>@chinook.alaska.edu:<path to exercise8>/*" ./
 
-- Open the contigs.fasta as a reference and the aligned.bam file in IGV
+- in IGV, open the contigs.fasta as a reference ("load genome") and then open the aligned_sorted.bam file
+
+- if that doesn't work, go to Firefox in BioLinux and go to the following website: http://bamview.sourceforge.net/
+  - click "LAUNCH BamView", click "Run" to allow access, and load the reference and aligned_sorted.bam file
+
 
 
