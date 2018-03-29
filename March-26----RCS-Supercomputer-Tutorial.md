@@ -13,7 +13,7 @@
 
 - RCS uses a queueing system called 'slurm' to organize jobs and run them in order based on priority
 
-- make a job in text editor:  
+- make a slurm job in text editor:  
 
         nano srun-example.sh
 
@@ -68,7 +68,11 @@ sleep 300
 
 ```
 #!/bin/sh
+
+#need to load the java module. other available modules can be found by typing `module avail`
+
 module load lang/Java/1.8.0_74
+
 ./bbmap/bbduk.sh in1=R1.fastq in2=R2.fastq out1=R1.trimmed.fastq out2=R2.trimmed.fastq ref=adapters ktrim=r k=23 mink=11 hdist=1 tpe tbo qtrim=r trimq=10 ftm=5 maq=10 ref=phix k=31 hdist=1 stats=stats.txt threads=24 -Xmx24g
 
 #bbduk.sh in=reads.fq out=clean.fq
