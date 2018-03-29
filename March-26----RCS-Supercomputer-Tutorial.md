@@ -53,7 +53,7 @@ sleep 300
 
 - (from BioLinux) copy your sequences from BioLinux to chinook:
 
-        scp *.fastq <userid>@chinook.alaska.edu:~/exercise8/
+        scp *.fastq <userid>@chinook.alaska.edu:/u1/uaf/<userid>/MSL464/exercise8/
 
 - (back on chinook) download BBTools. This set of Java scripts is widely used for quality control in genome sequencing
         
