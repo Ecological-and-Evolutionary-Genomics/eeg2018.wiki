@@ -134,7 +134,7 @@ sbatch --partition=$NODE --ntasks=$THREADS --tasks-per-node=$THREADS ./run-bbmap
 - Copy your files from chinook to BioLinux
 
         mkdir exercise8; cd exercise8
-        scp <userid>@chinook.alaska.edu:<path to exercise8>/* ./
+        scp "<userid>@chinook.alaska.edu:<path to exercise8>/*" ./
 
 - Open the contigs.fasta as a reference and the aligned.bam file in IGV
 
