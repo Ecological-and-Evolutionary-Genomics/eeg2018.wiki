@@ -105,7 +105,7 @@ sbatch --partition=$NODE --ntasks=$THREADS --tasks-per-node=$THREADS ./run-bbmap
 
 - run the script to run the script:
 
-        sbatch ./srun-bbmap.sh
+       ./srun-bbmap.sh
 
 - Then run another bbmap program on the output reads: sendsketch uses the MinHash algorithm to match kmers against a database very quickly for rapid identification of taxonomy
 
