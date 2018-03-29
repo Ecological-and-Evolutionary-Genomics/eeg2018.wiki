@@ -51,7 +51,11 @@ sleep 300
 
 ## A real example
 
-- download BBTools. This set of Java scripts is widely used for quality control in genome sequencing
+- (from BioLinux) copy your sequences from BioLinux to chinook:
+
+        scp *.fastq <userid>@chinook.alaska.edu:~/exercise8/
+
+- (back on chinook) download BBTools. This set of Java scripts is widely used for quality control in genome sequencing
         
         wget https://downloads.sourceforge.net/project/bbmap/BBMap_37.93.tar.gz
         tar xvzf BBMap_37.93.tar.gz
