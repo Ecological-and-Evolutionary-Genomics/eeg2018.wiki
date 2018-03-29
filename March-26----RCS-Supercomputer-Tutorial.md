@@ -60,10 +60,12 @@ sleep 300
 
         nano run-bbmap.sh
 
+- make sure to fill in the path/name of the reads you used to assemble your genomes in Exercise 7 for in1, in2. You can also adjust the out1 and out2 as necessary. All BBmap programs will accept FASTA, FASTQ, or GZipped files and work with them automatically based on the file suffix.
+
 ```
 #!/bin/sh
 
-./bbmap/bbduk.sh in1=<R1.fastq> in2=<R2.fastq> out1=<R1.trimmed.fastq> out2=<R2.trimmed.fastq> ref=adapters.fa ktrim=r k=23 mink=11 hdist=1 tpe tbo qtrim=r trimq=10 ftm=5 maq=10 ref=phix.fa k=31 hdist=1 stats=stats.txt threads=3  -Xmx24g
+./bbmap/bbduk.sh in1=R1.fastq in2=R2.fastq out1=R1.trimmed.fastq out2=R2.trimmed.fastq ref=adapters ktrim=r k=23 mink=11 hdist=1 tpe tbo qtrim=r trimq=10 ftm=5 maq=10 ref=phix k=31 hdist=1 stats=stats.txt threads=24 -Xmx24g
 
 #bbduk.sh in=reads.fq out=clean.fq
  # adapter trimming
@@ -81,14 +83,14 @@ sleep 300
 # ref=phix.fa k=31 hdist=1 stats=stats.txt
 ```
 
-- now write a script to run the script on the supercomputer
+- now write a script to run the previous script on the supercomputer
 
         nano srun-bbmap.sh
 
 ```
 #!/bin/bash
-NODE=debug
-THREADS=3 #max 7 for bio, 24 for t1small, 3 for debug
+NODE=t1small
+THREADS=24 #max 7 for bio, 24 for t1small, 3 for debug
 
 sbatch --partition=$NODE --ntasks=$THREADS --tasks-per-node=$THREADS ./run-bbmap.sh
 ```
@@ -97,10 +99,32 @@ sbatch --partition=$NODE --ntasks=$THREADS --tasks-per-node=$THREADS ./run-bbmap
 
         chmod +x *.sh
 
-- run the script:
+- run the script to run the script:
 
         sbatch ./srun-bbmap.sh
 
+- Then run another bbmap program on the output reads: sendsketch uses the MinHash algorithm to match kmers against a database very quickly for rapid identification of taxonomy
 
+       ./bbmap/sendsketch.sh in=R1.trimmed.fastq address=nt
+       ./bbmap/sendsketch.sh in=R2.trimmed.fastq address=nt
+
+- Then run another bbmap program on the output reads: tadpole is a very fast contig assembler
+
+        ./bbmap/tadpole.sh in=R1.trimmed.fastq in2=R2.trimmed.fastq out=contigs.fasta
+
+- Then run another bbmap program on the output assembly: bbmap maps the reads to the assembly. This will output an indexed, sorted, bam file
+
+        ./bbmap/bbmap.sh ref=contigs.fasta in=R1.trimmed.fastq out=aligned.sam nodisk bamscript=bs.sh; sh bs.sh
+
+- Back in BioLinux, install a viewer for the bam file and open it:
+
+        sudo apt-get install igv
+        igv
+
+- Copy your files from chinook to BioLinux
+        mkdir exercise8; cd exercise8
+        scp <userid>@chinook.alaska.edu:<path to exercise8>/* ./
+
+- Open the contigs.fasta as a reference and the aligned.bam file in IGV
 
 
