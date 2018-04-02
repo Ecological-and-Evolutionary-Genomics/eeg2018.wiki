@@ -1,8 +1,6 @@
 #Galaxy
 
-Go to https://usegalaxy.org/root and Register for a new account
-
-https://test.galaxyproject.org/
+Go to https://test.galaxyproject.org/ and Register for a new account
 
 The goal of this exercise is to make a Galaxy workflow to find Archaeal proteins in a metagenomic sample using VSEARCH.
 
