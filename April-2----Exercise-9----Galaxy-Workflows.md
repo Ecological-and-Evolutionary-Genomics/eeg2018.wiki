@@ -10,7 +10,7 @@ The goal of this exercise is to make a Galaxy workflow to find Archaeal proteins
   - MG-RAST
   - IMG/m
 
-2. download a few archaeal genomes from somewhere
+2. download the genome of an archaeon that you expect to find there
   - NCBI-Genbank
   - NCBI-SRA (built into Galaxy)
   - Ensemblgenomes
