@@ -1,4 +1,4 @@
-#Galaxy
+# Galaxy
 
 Go to https://test.galaxyproject.org/ and Register for a new account
 
