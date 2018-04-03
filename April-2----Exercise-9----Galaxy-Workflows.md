@@ -1,8 +1,8 @@
 # Galaxy
 
-Go to https://test.galaxyproject.org/ and Register for a new account
+Go to https://test.galaxyproject.org/ or https://usegalaxy.org and Register for a new account. They have somewhat different selections of tools, sometimes one might be better or faster than the other.
 
-The goal of this exercise is to make a Galaxy workflow to find Archaeal proteins in a metagenomic sample using VSEARCH.
+The goal of this exercise is to make a simple Galaxy workflow to find Archaeal proteins in a metagenomic sample using VSEARCH.
 
 1. download a shotgun metagenome from somewhere likely to contain archaea
   - NCBI-SRA (built into Galaxy)
