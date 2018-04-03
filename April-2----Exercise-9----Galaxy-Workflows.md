@@ -10,7 +10,7 @@ The goal of this exercise is to make a Galaxy workflow to find Archaeal proteins
   - MG-RAST
   - IMG/m
 
-2. download the genome of an archaeon that you expect to find there
+2. download the genome (CDS, ORF, or genes) of an archaeon that you expect to find there
   - NCBI-Genbank
   - NCBI-SRA (built into Galaxy)
   - Ensemblgenomes
@@ -21,6 +21,7 @@ The goal of this exercise is to make a Galaxy workflow to find Archaeal proteins
 3. find archaeal proteins in the metagenome using VSEARCH within Galaxy
   - upload genomes and metagenome to Galaxy if necessary
   - if necessary, convert from FASTQ to FASTA
+  - if necessary, call open reading frames (orfs) -- vsearch prefers shorter sequences
   - use vsearch alignment tool to search for archaeal proteins in metagenomic reads
   - parse output file to obtain list of unique archaeal protein accessions
 
