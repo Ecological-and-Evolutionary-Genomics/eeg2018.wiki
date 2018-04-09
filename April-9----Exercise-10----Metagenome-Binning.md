@@ -31,6 +31,10 @@ sudo apt-get update
 sudo apt-get install docker-ce
 ```
 # MetaBAT metagenomic binning
+
+MetaBAT, an efficient tool for accurately reconstructing single genomes from complex microbial communities
+https://peerj.com/articles/1165
+
 ![](https://dfzljdn9uc3pi.cloudfront.net/2015/1165/1/fig-1-2x.jpg)
 ![](https://dfzljdn9uc3pi.cloudfront.net/2015/1165/1/fig-2-2x.jpg)
 ## Running MetaBAT on Docker
