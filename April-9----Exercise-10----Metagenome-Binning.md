@@ -49,3 +49,8 @@ e.g. `bbmap.sh in=MG1-R1.fastq.gz in2=MG1-R2.fastq.gz out=MG1-mapped.bam ref=coa
 5. run MetaBAT to do metagenomic binning from Docker container
 
 e.g. `docker run metabat/metabat:latest runMetaBat.sh coassembly.fasta *.bam`
+
+6. Several FASTA files will be produced if MetaBAT found any genomes
+
+7. Check the taxonomy of the bins (kaiju, sendsketch, etc.) and submit one of the bins to PATRIC for annotation
+
